@@ -39,7 +39,7 @@ socket.on('connect',()=>{
   const savedPrefs=(()=>{try{return JSON.parse(sessionStorage.getItem('unoJoinPrefs')||'{}')}catch{return {}}})();
   if(savedPrefs.name && $('name').value.trim()) join();
  }
-});socket.on('connect_error',()=>toast('Không kết nối được máy chủ. Hãy tải lại trang hoặc kiểm tra Railway.'));socket.on('disconnect',()=>{if(roomCode)toast('Mất kết nối máy chủ. Đang chờ kết nối lại…')});socket.on('room:joined',d=>{me=d.playerId;isHost=d.host;$('lobby').classList.add('hidden');$('game').classList.remove('hidden');$('roomLabel').textContent=d.code;$('myName').textContent=isHost?'CHỦ PHÒNG':($('name').value||'BẠN')});socket.on('game:error',message=>{
+});socket.on('connect_error',()=>toast('Không kết nối được máy chủ. Hãy tải lại trang hoặc kiểm tra Railway.'));socket.on('disconnect',()=>{if(roomCode)toast('Mất kết nối máy chủ. Đang chờ kết nối lại…')});socket.on('room:joined',d=>{me=d.playerId;isHost=d.host;$('lobby').classList.add('hidden');$('game').classList.remove('hidden');$('roomLabel').textContent=d.code;$('myName').textContent=isHost?'CHỦ PHÒNG':($('name').value||'BẠN');if(d.state){room=d.state;renderRoom()}});socket.on('game:error',message=>{
  toast(message);
  if(!me){$('lobby').classList.remove('hidden');$('game').classList.add('hidden');}
 });socket.on('hand:state',h=>{const old=hand.length;hand=Array.isArray(h)?h:[];renderHand();if(hand.length>old)playFx('draw');});socket.on('room:state',s=>{room=s;renderRoom()});
